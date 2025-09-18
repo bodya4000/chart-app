@@ -40,6 +40,11 @@ const txStyles = StyleSheet.create({
     fontSize: 20,
     fontFamily: 'SFProText-Bold',
   },
+
+  xl3Bold: {
+    fontSize: 32,
+    fontFamily: 'SFProText-Bold',
+  },
 });
 
 type TxStyle = keyof typeof txStyles;

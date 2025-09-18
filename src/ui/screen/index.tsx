@@ -15,7 +15,7 @@ export const Screen = ({ style, children }: Props) => {
       locations={[0, 0.8]}
       style={[style, globalStyles.spacer]}
     >
-      <SafeAreaView>{children}</SafeAreaView>
+      <SafeAreaView style={globalStyles.spacer}>{children}</SafeAreaView>
     </LinearGradient>
   );
 };

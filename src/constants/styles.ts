@@ -6,6 +6,6 @@ export const globalStyles = StyleSheet.create({
     flex: 1,
   },
   screenContainer: {
-    paddingHorizontal: spacing.lg,
+    marginHorizontal: spacing.sm,
   },
 });

@@ -1,10 +1,11 @@
+import { spacing } from '@/constants';
 import { Text } from '@/ui';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
 export const Header = () => {
   return (
-    <Text txStyle="mdMedium" style={styles.text}>
+    <Text txStyle="lgMedium" style={styles.text}>
       My Analytics
     </Text>
   );
@@ -13,5 +14,6 @@ export const Header = () => {
 const styles = StyleSheet.create({
   text: {
     textAlign: 'center',
+    marginBottom: spacing.lg,
   },
 });
