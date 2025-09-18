@@ -6,12 +6,13 @@ import React, { useRef, useState, useMemo } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { CalendarModal } from './calendar-modal';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { EnergyChart } from './chart';
 
 const maxDay = dayjs('2025-01-22');
 
 const defaultOptions = [
-  { id: dateFormat(maxDay.subtract(1, 'day')), label: 'YESTERDAY' },
-  { id: 'today', label: 'TODAY' },
+  { id: maxDay.subtract(1, 'day').toString(), label: 'YESTERDAY' },
+  { id: maxDay.toString(), label: 'TODAY' },
 ];
 
 export const EnergyLevelView = () => {
@@ -25,25 +26,37 @@ export const EnergyLevelView = () => {
   };
 
   const [day, setDay] = useState(maxDay.subtract(2, 'day'));
-  const [selected, setSelected] = useState('today');
+  const [pickerDate, setPickerDate] = useState(maxDay.subtract(2, 'day'));
 
   const options = useMemo(
-    () => [{ id: dateFormat(day), label: dateFormat(day) }, ...defaultOptions],
+    () => [
+      { id: pickerDate.toString(), label: dateFormat(pickerDate) },
+      ...defaultOptions,
+    ],
     [day],
   );
 
   const onSwitchTap = ({ id }: { id: string }) => {
-    if (id === dateFormat(day) && selected === dateFormat(day)) {
+    if (id === pickerDate.toString() && id === day.toString()) {
       openCalendar();
     } else {
-      setSelected(id);
+      setDay(dayjs(id));
     }
   };
 
   const onDateChange = (date: Date) => {
     const d = dayjs(date);
-    setDay(d);
-    setSelected(dateFormat(d));
+    const yesterday = maxDay.subtract(1, 'day').startOf('day');
+    const today = maxDay.startOf('day');
+
+    if (d.isSame(today, 'day')) {
+      setDay(dayjs(options[options.length - 1].id));
+    } else if (d.isSame(yesterday, 'day')) {
+      setDay(dayjs(options[options.length - 2].id));
+    } else {
+      setDay(d);
+      setPickerDate(d);
+    }
   };
 
   return (
@@ -55,9 +68,11 @@ export const EnergyLevelView = () => {
       <Switch
         style={[styles.switch, globalStyles.screenContainer]}
         onChange={onSwitchTap}
-        selectedId={selected}
+        selectedId={day.toString()}
         options={options}
       />
+
+      <EnergyChart date={day} />
 
       <CalendarModal
         date={day.toDate()}
